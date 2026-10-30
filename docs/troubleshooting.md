@@ -30,7 +30,7 @@ Make sure you're on the latest version from the Solana dApp Store.
 
 ## My wallet says it doesn't recognize this site
 
-Since v0.5.6 the app connects to your wallet without a website address. Seed Vault Wallet then shows a notice before each signature saying it doesn't recognize the site, with a switch to trust it, and the App row looks empty.
+Since v0.5.7 the app connects to your wallet without a website address. Seed Vault Wallet then shows a notice before each signature saying it doesn't recognize the site, with a switch to trust it, and the App row looks empty.
 
 - This is expected for Solana cbBTC: it is a phone app, not a website.
 - If you just started the action in this app, turn on the trust switch, check the amounts on the same screen, then approve. Turning the switch on doesn't sign anything by itself.
