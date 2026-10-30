@@ -1,10 +1,11 @@
 // MWA가 지갑에 표시할 dApp 메타데이터.
-// uri는 dApp의 캐노니컬 URL이 가장 정확하지만 MVP 단계라 placeholder 사용.
+// uri/icon 은 일부러 뺐다: Seed Vault Wallet 1.19 가 uri 도메인 seeker-btcfi.app 을 "스캠 사이트"로
+// 강제 차단(넘어갈 방법 없음)하고, uri 가 없으면 "인식하지 못한 사이트" 경고 + 신뢰 버튼만 뜬다
+// (2026-10 실기기 비교). 판정이 풀리면 uri="https://seeker-btcfi.app", icon="icon.png" 로 복원 —
+// 도메인·assetlinks.json·icon.png 는 docs/ 에 계속 서빙 중. ICO 아이콘은 지갑이 못 읽어 "?" 로 나왔다.
 
 export const APP_IDENTITY = {
     name: "Solana cbBTC",
-    uri: "https://seeker-btcfi.app",
-    icon: "favicon.ico",
 } as const;
 
 // 버전 알림 (UpdateCheckService) 가 폴링할 GitHub repo. no-backend 정책 하에서 GitHub Releases
