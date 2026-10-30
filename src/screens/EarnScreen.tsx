@@ -18,6 +18,7 @@ import {
 import { BorrowConsentModal } from "@/components/BorrowConsentModal";
 import { InfoDot } from "@/components/InfoDot";
 import { TxProgressModal } from "@/components/TxProgressModal";
+import { WalletTrustHint } from "@/components/WalletTrustHint";
 import { TxProgress } from "@/components/TxProgress";
 import { useCancellableSign } from "@/hooks/useCancellableSign";
 import { LendingGuideScreen } from "@/screens/LendingGuideScreen";
@@ -480,6 +481,7 @@ function SupplyForm({ owner, styles, palette, t, cbbtcPriceUsd, currentSuppliedU
                     ? <Text style={styles.exceedHint}>{t("earn.supply.belowMin", { amount: minLabel })}</Text>
                     : null}
             <LowSolGasWarn show={solGasLow && !notice} uiAmount={solBalance.data?.uiAmount} styles={styles} palette={palette} t={t} />
+            <WalletTrustHint />
             <Pressable
                 accessibilityRole="button"
                 accessibilityState={{ disabled: !canSubmit, busy: supply.isPending }}
@@ -492,7 +494,7 @@ function SupplyForm({ owner, styles, palette, t, cbbtcPriceUsd, currentSuppliedU
                     : <Text style={styles.buttonText}>{t("earn.supply.button")}</Text>}
             </Pressable>
 
-            <TxProgressModal progress={progress} title={t("txProgress.processing")} onCancel={onCancelSign} cancelLabel={t("common.cancel_pending")} />
+            <TxProgressModal progress={progress} title={t("txProgress.processing")} onCancel={onCancelSign} cancelLabel={t("common.cancel_pending")} hint={t("common.walletTrust.caption")} />
 
             {notice
                 ? (
@@ -734,6 +736,7 @@ function WithdrawForm({ owner, suppliedCbbtc, maxWithdrawableCbbtc, hasDebt, cbb
                 ? <Text style={styles.exceedHint}>{t("earn.supply.exceeds")}</Text>
                 : null}
             <LowSolGasWarn show={solGasLow && !notice} uiAmount={solBalance.data?.uiAmount} styles={styles} palette={palette} t={t} />
+            <WalletTrustHint />
             <Pressable
                 accessibilityRole="button"
                 accessibilityState={{ disabled: !canSubmit, busy: withdraw.isPending }}
@@ -746,7 +749,7 @@ function WithdrawForm({ owner, suppliedCbbtc, maxWithdrawableCbbtc, hasDebt, cbb
                     : <Text style={styles.buttonText}>{t("earn.withdraw.button")}</Text>}
             </Pressable>
 
-            <TxProgressModal progress={progress} title={t("txProgress.processing")} onCancel={onCancelSign} cancelLabel={t("common.cancel_pending")} />
+            <TxProgressModal progress={progress} title={t("txProgress.processing")} onCancel={onCancelSign} cancelLabel={t("common.cancel_pending")} hint={t("common.walletTrust.caption")} />
 
             {notice
                 ? (
@@ -943,6 +946,7 @@ function BorrowForm({ owner, maxBorrowableUsd, styles, palette, t, onFocusInput 
                 <Text style={styles.infoText}>{t("earn.borrow.usdValueNotice")}</Text>
             </View>
             <LowSolGasWarn show={solGasLow && !notice} uiAmount={solBalance.data?.uiAmount} styles={styles} palette={palette} t={t} />
+            <WalletTrustHint />
             <Pressable
                 accessibilityRole="button"
                 accessibilityState={{ disabled: !canSubmit, busy: borrow.isPending }}
@@ -955,7 +959,7 @@ function BorrowForm({ owner, maxBorrowableUsd, styles, palette, t, onFocusInput 
                     : <Text style={styles.buttonText}>{t("earn.borrow.button")}</Text>}
             </Pressable>
 
-            <TxProgressModal progress={progress} title={t("txProgress.processing")} onCancel={onCancelSign} cancelLabel={t("common.cancel_pending")} />
+            <TxProgressModal progress={progress} title={t("txProgress.processing")} onCancel={onCancelSign} cancelLabel={t("common.cancel_pending")} hint={t("common.walletTrust.caption")} />
 
             {notice
                 ? (
@@ -1169,6 +1173,7 @@ function RepayForm({ owner, borrowedUsd, styles, palette, t, onFocusInput }: Rep
                 )
                 : null}
             <LowSolGasWarn show={solGasLow && !notice} uiAmount={solBalance.data?.uiAmount} styles={styles} palette={palette} t={t} />
+            <WalletTrustHint />
             <Pressable
                 accessibilityRole="button"
                 accessibilityState={{ disabled: !canSubmit, busy: repay.isPending }}
@@ -1181,7 +1186,7 @@ function RepayForm({ owner, borrowedUsd, styles, palette, t, onFocusInput }: Rep
                     : <Text style={styles.buttonText}>{t("earn.repay.button")}</Text>}
             </Pressable>
 
-            <TxProgressModal progress={progress} title={t("txProgress.processing")} onCancel={onCancelSign} cancelLabel={t("common.cancel_pending")} />
+            <TxProgressModal progress={progress} title={t("txProgress.processing")} onCancel={onCancelSign} cancelLabel={t("common.cancel_pending")} hint={t("common.walletTrust.caption")} />
 
             {lastError
                 ? (

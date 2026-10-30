@@ -28,6 +28,16 @@ Make sure you're on the latest version from the Solana dApp Store.
 - Check internet connectivity — no orange offline banner at the top
 - Open your wallet app once to make sure it's unlocked, then retry the connect button
 
+## My wallet says this is an "unrecognized site"
+
+Since v0.5.5 the app connects to your wallet without a website address. Seed Vault Wallet then shows a notice before each signature: _"This domain is a site Solflare doesn't recognize…"_, with an **"I trust this site"** switch, and the App row looks empty.
+
+- This is expected for Solana cbBTC: it is a phone app, not a website.
+- If you just started the action in this app, turn on **"I trust this site"**, check the amounts on the same screen, then approve. Turning the switch on doesn't sign anything by itself.
+- Lightning payments and refunds can need several approvals, so you may see the notice more than once.
+- **Don't** turn it on if the wallet opened without you tapping a button in this app, if the same notice appears in another app or website, or if the amount or token differs from what this app showed.
+- This app never asks for your seed phrase.
+
 ## Balances or quotes won't load
 
 - If the "No internet connection" banner is showing, fix your network first

@@ -9,7 +9,12 @@
         "copied": "Đã sao chép!",
         "cancel_pending": "Hủy",
         "signCancelled": "Đã hủy. Nếu bạn chưa hoàn tất việc ký, giao dịch chưa được gửi đi.",
-        "max": "MAX"
+        "max": "MAX",
+        "walletTrust": {
+            "hint": "Ví có thể hiện thông báo \"trang web không được nhận diện\" kèm công tắc \"I trust this site\" (Tôi tin tưởng trang web này), và ô Ứng dụng có thể để trống. Đó là vì đây là ứng dụng điện thoại, không phải trang web. Chỉ bật công tắc và phê duyệt khi bạn vừa bắt đầu thao tác này trong ứng dụng và số lượng khớp.",
+            "hintMulti": "Khoản thanh toán này có thể cần phê duyệt trên ví nhiều lần, và mỗi lần có thể hiện thông báo \"trang web không được nhận diện\". Nếu bạn bắt đầu thanh toán này trong ứng dụng, hãy bật \"I trust this site\" mỗi lần, kiểm tra số lượng rồi phê duyệt.",
+            "caption": "Nếu thấy thông báo \"trang web không được nhận diện\", hãy bật \"I trust this site\", kiểm tra số lượng rồi phê duyệt."
+        }
     },
     "offline": {
         "banner": "Không có kết nối internet",

@@ -7,6 +7,7 @@ import { ActivityIndicator, Linking, Pressable, Share, Text, TextInput, View } f
 import QRCode from "react-native-qrcode-svg";
 
 import { MaxSatsHint } from "@/components/MaxSatsHint";
+import { WalletTrustHint } from "@/components/WalletTrustHint";
 import { LN_EXPERIMENTAL_MAX_SATS } from "@/constants/lightning";
 import { BRAND_PURPLE, type ThemePalette } from "@/constants/theme";
 import { SOL, USDC, type TokenInfo } from "@/constants/tokens";
@@ -241,6 +242,8 @@ export function LightningReceivePanel(): React.JSX.Element
                     <Text style={styles.expectHint}>
                         {t("receive.expectHint", { amount: formatRawAmount(receive.expectedOutBase, receive.dstToken.decimals), token: receive.dstToken.symbol })}
                     </Text>
+                    {/* 상대가 지불하면 몇 분 뒤 탭 없이 claim 서명으로 지갑이 열린다 — 기다리는 동안 미리 안내. */}
+                    <WalletTrustHint />
                     <Pressable
                         accessibilityRole="button"
                         accessibilityLabel={t("receive.cancelWaiting")}

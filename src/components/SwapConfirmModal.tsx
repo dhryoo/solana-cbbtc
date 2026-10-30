@@ -12,6 +12,7 @@ import {
     View,
 } from "react-native";
 
+import { WalletTrustHint } from "@/components/WalletTrustHint";
 import type { ThemePalette } from "@/constants/theme";
 import type { TokenInfo } from "@/constants/tokens";
 import { useThemedStyles } from "@/hooks/useThemedStyles";
@@ -161,6 +162,7 @@ function ConfirmStage({
             </View>
 
             <Text style={styles.warn}>{t("swap.mainnetWarn")}</Text>
+            <WalletTrustHint />
 
             <View style={styles.actions}>
                 <Pressable
@@ -347,6 +349,8 @@ function ErrorStage({
         <>
             <Text style={styles.title} maxFontSizeMultiplier={1.4}>{t("swap.failureTitle")}</Text>
             <Text style={styles.errorMsg}>{message}</Text>
+            {/* Retry 는 확인 화면 없이 바로 지갑을 연다 — 지갑 경고에서 물러난 사용자가 가장 많이 누르는 길. */}
+            <WalletTrustHint />
 
             <View style={styles.actions}>
                 <Pressable

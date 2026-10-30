@@ -23,6 +23,7 @@ import { MaxSatsHint } from "@/components/MaxSatsHint";
 import { QRScanModal } from "@/components/QRScanModal";
 import { TxProgressModal } from "@/components/TxProgressModal";
 import { WalletButton } from "@/components/WalletButton";
+import { WalletTrustHint } from "@/components/WalletTrustHint";
 import { LN_EXPERIMENTAL_MAX_SATS } from "@/constants/lightning";
 import { BRAND_PURPLE, type ThemePalette } from "@/constants/theme";
 import { CBBTC, SOL, USDC, type TokenInfo } from "@/constants/tokens";
@@ -742,6 +743,7 @@ export function LightningScreen(): React.JSX.Element
                                         <Row label={t("lightning.quoteFee")} value={`${formatRawAmount(quote.feeBase, quote.srcToken.decimals)} ${quote.srcToken.symbol}`} styles={styles} />
                                         <Row label={t("lightning.quoteReceive")} value={`${formatSats(quote.outputSats)} sats`} styles={styles} />
                                         <Row label={t("lightning.quoteDest")} value={quote.destinationLabel} styles={styles} />
+                                        <WalletTrustHint />
                                         <Pressable
                                             accessibilityRole="button"
                                             accessibilityLabel={t("lightning.payButton")}
@@ -764,6 +766,8 @@ export function LightningScreen(): React.JSX.Element
                                         <Row label={t("lightning.cbbtcSwapTo")} value={`${formatRawAmount(cbbtcQuote.usdcTargetBase, USDC.decimals)} ${USDC.symbol}`} styles={styles} />
                                         <Row label={t("lightning.quoteReceive")} value={`${formatSats(cbbtcQuote.atomiqPreview.outputSats)} sats`} styles={styles} />
                                         <Row label={t("lightning.quoteDest")} value={cbbtcQuote.atomiqPreview.destinationLabel} styles={styles} />
+                                        {/* cbBTC 결제 = Jupiter 스왑 + Atomiq 커밋, 한 번 탭에 지갑이 두 번 열린다. */}
+                                        <WalletTrustHint multiple />
                                         <Pressable
                                             accessibilityRole="button"
                                             accessibilityLabel={t("lightning.cbbtcPayButton")}
@@ -796,6 +800,7 @@ export function LightningScreen(): React.JSX.Element
                         title={t("txProgress.processing")}
                         onCancel={onCancelPending}
                         cancelLabel={t("lightning.cancelPending")}
+                        hint={t("common.walletTrust.caption")}
                     />
 
                     {/* 결과 */}

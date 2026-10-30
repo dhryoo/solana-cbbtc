@@ -102,6 +102,12 @@ React Native · Expo SDK 54 · TypeScript strict · Solana Mobile Wallet Adapter
 - 인터넷 연결 확인 — 상단에 오프라인 배너가 떠 있지 않은지
 - 지갑 앱을 한 번 열어 잠금 해제한 후 재시도
 
+### 지갑에 "인식하지 못한 사이트" 안내가 나와요
+- 이 앱은 웹사이트가 아닌 폰 앱이라 지갑이 웹사이트 주소로 확인할 수 없어 나오는 안내입니다. 앱 칸이 비어 보이는 것도 같은 이유입니다.
+- 방금 이 앱에서 시작한 거래라면 "이 사이트를 신뢰합니다" 스위치를 켜고, 같은 화면의 금액을 확인한 뒤 승인하세요. 스위치를 켜는 것만으로는 아무것도 서명되지 않습니다.
+- 라이트닝 결제와 환불은 승인이 여러 번 필요할 수 있어, 그때마다 안내가 나올 수 있습니다.
+- 이럴 땐 켜지 마세요: 이 앱에서 버튼을 누르지 않았는데 지갑이 열렸을 때, 다른 앱이나 웹사이트에서 같은 안내가 나올 때, 금액이나 토큰이 앱에서 본 것과 다를 때. 이 앱은 시드 구문을 절대 묻지 않습니다.
+
 ### 잔액이 표시되지 않거나 견적이 안 와요
 - 상단에 "인터넷 연결 없음" 배너가 있다면 네트워크 확인
 - 자산 화면에서 **아래로 당겨 새로고침**
@@ -223,6 +229,12 @@ A known App Lock unlock bug in v0.1.0. **Fixed in v0.1.1+**. If you're currently
 - Make sure an MWA-compatible wallet is installed (Phantom, Solflare, Backpack, Seeker Seed Vault)
 - Check your internet connection — no offline banner at the top
 - Open your wallet app once to unlock it, then retry
+
+### My wallet says this is an "unrecognized site"
+- This is a phone app, not a website, so the wallet can't check it against a website address. That's also why the App row looks empty.
+- If you just started this action in this app, turn on the "I trust this site" switch, check the amounts on the same screen, then approve. Turning the switch on doesn't sign anything by itself.
+- Lightning payments and refunds can need several approvals, so you may see the notice more than once.
+- Don't turn it on if the wallet opened without you tapping a button in this app, if the same notice appears in another app or website, or if the amount or token differs from what this app showed. This app never asks for your seed phrase.
 
 ### Balances or quotes won't load
 - If the "No internet connection" banner is showing, check your network
@@ -348,6 +360,13 @@ React Native · Expo SDK 54 · TypeScript strict · Solana Mobile Wallet Adapter
 - Kiểm tra kết nối internet — không có banner ngoại tuyến ở phía trên
 - Mở ví một lần để mở khóa, rồi thử lại
 
+### Ví báo đây là "trang web không được nhận diện"
+
+- Đây là ứng dụng điện thoại, không phải trang web, nên ví không thể đối chiếu với địa chỉ trang web. Đó cũng là lý do ô Ứng dụng để trống.
+- Nếu bạn vừa bắt đầu thao tác này trong ứng dụng, hãy bật công tắc "I trust this site" (Tôi tin tưởng trang web này), kiểm tra số lượng trên cùng màn hình rồi phê duyệt. Chỉ bật công tắc thì chưa có gì được ký.
+- Thanh toán Lightning và hoàn tiền có thể cần phê duyệt nhiều lần, nên thông báo có thể hiện nhiều lần.
+- Đừng bật nếu ví tự mở khi bạn không nhấn nút nào trong ứng dụng, nếu thông báo tương tự hiện ở ứng dụng hoặc trang web khác, hoặc nếu số lượng hay token khác với những gì ứng dụng hiển thị. Ứng dụng này không bao giờ hỏi cụm từ khôi phục (seed phrase) của bạn.
+
 ### Số dư hoặc báo giá không tải được
 
 - Nếu banner "Không có kết nối internet" đang hiển thị, hãy kiểm tra mạng của bạn
@@ -472,6 +491,12 @@ React Native · Expo SDK 54 · TypeScript strict · Solana Mobile Wallet Adapter
 - 确认已安装兼容 MWA 的钱包（Phantom、Solflare、Backpack、Seeker Seed Vault）
 - 检查网络连接 — 顶部没有离线横幅
 - 先打开钱包应用解锁一次，然后重试
+
+### 钱包提示这是"无法识别的网站"
+- 本应用是手机应用而不是网站，钱包无法用网站地址来核验，所以会出现这个提示。"应用"一栏为空也是同样的原因。
+- 如果你刚在本应用中发起了此操作，请打开"I trust this site"（我信任此网站）开关，核对同一画面上的金额后再批准。只打开开关并不会签署任何内容。
+- 闪电网络付款和退款可能需要批准多次，因此提示可能出现不止一次。
+- 以下情况请不要打开：你没有在本应用中点按任何按钮钱包却自己打开了；其他应用或网站出现同样的提示；金额或代币与本应用显示的不一致。本应用绝不会索要你的助记词。
 
 ### 余额或报价加载不出来
 - 如果顶部显示"无网络连接"横幅，请检查你的网络

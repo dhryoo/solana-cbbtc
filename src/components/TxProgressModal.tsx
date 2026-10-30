@@ -19,6 +19,9 @@ interface TxProgressModalProps
     // TX_STEPS 에 안 맞는 흐름(Lightning cbBTC 멀티페이즈: swap→confirm→sign→pay)은 stepper 대신
     // 이 상태 텍스트(+스피너)를 보여준다. null/미지정이면 progress stepper 를 그린다.
     statusText?: string | null;
+    // 지갑이 열려 있는 동안 보이는 안내 줄 — 사용자가 탭하지 않은 2·3번째 서명(Lightning 커밋·환불)도
+    // 이 화면 위로 지갑이 뜨므로, 여기 한 줄이 그 서명들의 유일한 사전 안내가 된다.
+    hint?: string | null;
 }
 
 // 트랜잭션 진행을 화면 중앙 모달로 표시.
@@ -26,7 +29,7 @@ interface TxProgressModalProps
 // 모달은 항상 중앙·전체 폭으로 보이고 키보드 위를 덮는다. 진행 중(running)일 때만 표시 —
 // 성공/실패는 호출 화면의 인라인(결과 카드/안내)이 담당한다. 취소 pill 은 Seed Vault(거부 버튼 없음) 대비 항상 노출.
 export function TxProgressModal(
-    { progress, title, onCancel, cancelLabel, statusText }: TxProgressModalProps,
+    { progress, title, onCancel, cancelLabel, statusText, hint }: TxProgressModalProps,
 ): React.JSX.Element
 {
     const { palette } = useTheme();
@@ -48,6 +51,7 @@ export function TxProgressModal(
                         : progress
                             ? <TxProgress current={progress.step} state={progress.state} flat />
                             : null}
+                    {hint ? <Text style={styles.hint} maxFontSizeMultiplier={1.4}>{hint}</Text> : null}
                     <Pressable
                         accessibilityRole="button"
                         accessibilityLabel={cancelLabel}
@@ -94,6 +98,11 @@ const makeStyles = (t: ThemePalette) => ({
         fontSize: 15,
         fontWeight: "600" as const,
         color: t.text,
+    },
+    hint: {
+        fontSize: 12,
+        lineHeight: 17,
+        color: t.textMuted,
     },
     cancel: {
         flexDirection: "row" as const,
