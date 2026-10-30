@@ -15,8 +15,8 @@ identity 에서 uri/icon 을 빼면 넘어갈 수 있는 "unrecognized site" 경
 v0.5.5 — Signing works again with Seed Vault Wallet
 
 • Fixed: after a recent Seed Vault Wallet update, every swap, lending and Lightning signature from this app was blocked with "Scam site detected". The app now connects without a website address, so signing works again.
-• Your wallet now shows an "unrecognized site" notice with an "I trust this site" switch before each signature, because this is a phone app, not a website. Each signing screen in the app explains when it is safe to turn the switch on: only for an action you just started here, after checking the amounts.
-• If your wallet asks you to connect again after updating, tap Connect once.
+• Your wallet now says it doesn't recognize the site and shows a switch to trust it before each signature, because this is a phone app, not a website. Each signing screen in the app explains when it is safe to turn the switch on: only for an action you started here, after checking the amounts.
+• After updating, tap Connect once — the app asks your wallet for a fresh connection.
 
 Self-custody as always — keys stay in Seed Vault, no backend or trackers, no app fee.
 ```
@@ -32,11 +32,12 @@ WHY THIS RELEASE
 - v0.5.5 therefore sends identity { name } only. We are reporting the false positive to Solflare and will restore the uri once it is lifted.
 
 WHAT YOU WILL SEE WHEN TESTING
-- Seed Vault shows "This domain is a site Solflare doesn't recognize…" with an "I trust this site" switch and an empty App row on each signature. Turn the switch on, check the amounts, then approve.
-- The app explains this in one line on every screen that opens the wallet (swap confirm/retry, the four Earn forms, Lightning pay/receive) and in About > Troubleshooting.
+- On each signature Seed Vault shows a notice that it doesn't recognize the site (Korean UI verified: "이 도메인은 Solflare가 인식하지 못한 사이트이며…"), a trust switch ("이 사이트를 신뢰합니다") and an empty App row; Approve stays disabled until the switch is on. Turn the switch on, check the amounts, then approve.
+- The app explains this in one line on every screen that opens the wallet (swap confirm/retry, the four Earn forms, Lightning pay, refund and receive), in the progress dialog, and in About > Troubleshooting.
+- After installing over v0.5.4 the wallet shows as disconnected once: the stored session was issued under the old identity, so the app asks for a fresh Connect.
 
 WHAT CHANGED SINCE THE LIVE BUILD (v0.5.4, versionCode 27)
-- MWA identity: uri and icon removed (name only). No change to transaction construction or any money-path logic.
+- MWA identity: uri and icon removed (name only). The stored wallet session is keyed to the identity, so sessions from v0.5.4 are dropped and the user connects once. No change to transaction construction or any money-path logic.
 - UI: an informational hint before signing (4 languages) and a troubleshooting entry.
 - NO new permissions, native modules, third-party SDKs or network hosts. No analytics, tracker, ad SDK or backend. Fully non-custodial.
 ```
@@ -45,11 +46,12 @@ WHAT CHANGED SINCE THE LIVE BUILD (v0.5.4, versionCode 27)
 
 - **publisher 지갑 SOL 잔액 ≥ 0.05 SOL.** Release NFT 민팅 rent 부족 시 publish 실패 + versionCode 소모 (v0.4.3, v0.5.0).
 - **stale 번들 주의.** 빌드 전 `rm -rf android/app/build` 후 빌드. 설정 화면 버전이 0.5.5 인지 확인.
-- **업데이트 후 첫 서명:** identity 가 바뀌어 기존 auth token 이 거부될 수 있다. 앱은 토큰을 지우고 연결 전 상태로 돌아가므로 Connect 한 번이면 된다 — 실기기에서 0.5.4 → 0.5.5 덮어쓰기로 확인할 것.
+- **업데이트 후 첫 연결:** auth token 저장 키를 identity 세대별로 나눠(`wallet:authToken:v2`) 0.5.4 토큰은 복원하지 않는다 → 앱이 연결 전 상태로 시작, Connect 한 번. 옛 uri identity 기록으로 서명하다 차단이 이어지는 것을 막기 위함. 실기기에서 0.5.4(uri identity) → 0.5.5 덮어쓰기로 확인할 것.
 
 ## 이번 릴리스에 포함된 커밋 (v0.5.4..v0.5.5)
 
 - fix(wallet): stop sending the MWA identity uri so Seed Vault stops hard-blocking signing
 - feat(wallet): explain the wallet's "unrecognized site" notice before every signature
+- fix(wallet): drop sessions issued under the old identity, explain receive claims and refunds, keep the swap sheet scrollable
 - feat(docs): serve the MWA identity domain seeker-btcfi.app from GitHub Pages (assetlinks.json, icons)
 - chore(release): bump to v0.5.5 (versionCode 28)

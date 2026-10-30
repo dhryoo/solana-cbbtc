@@ -68,6 +68,51 @@ describe("authStorage", () =>
         });
     });
 
+    // v0.5.4 까지의 토큰은 uri 가 있는 identity 로 발급됐다. 지갑이 그 기록으로 서명을 판정하면
+    // 0.5.5 에서도 "스캠 사이트" 차단이 이어지므로, 옛 토큰은 복원하지 않고 새 authorize 를 유도한다.
+    describe("identity change migration", () =>
+    {
+        it("stores the token under a key separate from the pre-0.5.5 one", async () =>
+        {
+            mockAsyncStorage.setItem.mockResolvedValue(undefined);
+
+            await saveAuthToken("token-abc");
+
+            const [key] = mockAsyncStorage.setItem.mock.calls[0] ?? [];
+            expect(key).not.toBe("wallet:authToken");
+        });
+
+        it("never restores a token saved under the pre-0.5.5 key", async () =>
+        {
+            mockAsyncStorage.getItem.mockImplementation(async (key: string) =>
+                key === "wallet:authToken" ? "old-identity-token" : null);
+
+            const token = await loadAuthToken();
+
+            expect(token).toBeNull();
+        });
+
+        it("removes the pre-0.5.5 token so it is not left behind", async () =>
+        {
+            mockAsyncStorage.getItem.mockResolvedValue(null);
+            mockAsyncStorage.removeItem.mockResolvedValue(undefined);
+
+            await loadAuthToken();
+
+            expect(mockAsyncStorage.removeItem).toHaveBeenCalledWith("wallet:authToken");
+        });
+
+        it("still returns the stored token when removing the old key fails", async () =>
+        {
+            mockAsyncStorage.getItem.mockResolvedValue("token-abc");
+            mockAsyncStorage.removeItem.mockRejectedValue(new Error("storage busy"));
+
+            const token = await loadAuthToken();
+
+            expect(token).toBe("token-abc");
+        });
+    });
+
     describe("clearAuthToken", () =>
     {
         it("removes the stored token", async () =>

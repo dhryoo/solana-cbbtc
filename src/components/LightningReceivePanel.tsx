@@ -243,7 +243,7 @@ export function LightningReceivePanel(): React.JSX.Element
                         {t("receive.expectHint", { amount: formatRawAmount(receive.expectedOutBase, receive.dstToken.decimals), token: receive.dstToken.symbol })}
                     </Text>
                     {/* 상대가 지불하면 몇 분 뒤 탭 없이 claim 서명으로 지갑이 열린다 — 기다리는 동안 미리 안내. */}
-                    <WalletTrustHint />
+                    <WalletTrustHint kind="receive" />
                     <Pressable
                         accessibilityRole="button"
                         accessibilityLabel={t("receive.cancelWaiting")}

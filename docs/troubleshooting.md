@@ -28,14 +28,15 @@ Make sure you're on the latest version from the Solana dApp Store.
 - Check internet connectivity — no orange offline banner at the top
 - Open your wallet app once to make sure it's unlocked, then retry the connect button
 
-## My wallet says this is an "unrecognized site"
+## My wallet says it doesn't recognize this site
 
-Since v0.5.5 the app connects to your wallet without a website address. Seed Vault Wallet then shows a notice before each signature: _"This domain is a site Solflare doesn't recognize…"_, with an **"I trust this site"** switch, and the App row looks empty.
+Since v0.5.5 the app connects to your wallet without a website address. Seed Vault Wallet then shows a notice before each signature saying it doesn't recognize the site, with a switch to trust it, and the App row looks empty.
 
 - This is expected for Solana cbBTC: it is a phone app, not a website.
-- If you just started the action in this app, turn on **"I trust this site"**, check the amounts on the same screen, then approve. Turning the switch on doesn't sign anything by itself.
+- If you just started the action in this app, turn on the trust switch, check the amounts on the same screen, then approve. Turning the switch on doesn't sign anything by itself.
 - Lightning payments and refunds can need several approvals, so you may see the notice more than once.
-- **Don't** turn it on if the wallet opened without you tapping a button in this app, if the same notice appears in another app or website, or if the amount or token differs from what this app showed.
+- For a Lightning receive, the wallet opens on its own to approve the claim once the payer pays. That's expected while you're waiting for that invoice.
+- **Don't** turn it on if the wallet opened while nothing was in progress in this app (no swap, Earn action, Lightning payment or refund, or receive invoice you're waiting for), if the same notice appears in another app or website, or if the amount or token differs from what this app showed.
 - This app never asks for your seed phrase.
 
 ## Balances or quotes won't load

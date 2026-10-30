@@ -589,6 +589,8 @@ export function LightningScreen(): React.JSX.Element
                                 <Ionicons name="alert-circle-outline" size={16} color={palette.warn} />
                                 <Text style={styles.warnText}>{t("lightning.refundableNotice", { count: refundable.data })}</Text>
                             </View>
+                            {/* 환불은 막힌 swap 마다 지갑이 한 번씩 열린다. */}
+                            <WalletTrustHint kind="multiple" />
                             <Pressable
                                 accessibilityRole="button"
                                 accessibilityLabel={t("lightning.refundButton")}
@@ -767,7 +769,7 @@ export function LightningScreen(): React.JSX.Element
                                         <Row label={t("lightning.quoteReceive")} value={`${formatSats(cbbtcQuote.atomiqPreview.outputSats)} sats`} styles={styles} />
                                         <Row label={t("lightning.quoteDest")} value={cbbtcQuote.atomiqPreview.destinationLabel} styles={styles} />
                                         {/* cbBTC 결제 = Jupiter 스왑 + Atomiq 커밋, 한 번 탭에 지갑이 두 번 열린다. */}
-                                        <WalletTrustHint multiple />
+                                        <WalletTrustHint kind="multiple" />
                                         <Pressable
                                             accessibilityRole="button"
                                             accessibilityLabel={t("lightning.cbbtcPayButton")}

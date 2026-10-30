@@ -7,6 +7,7 @@ import {
     Linking,
     Modal,
     Pressable,
+    ScrollView,
     Share,
     Text,
     View,
@@ -75,34 +76,38 @@ export function SwapConfirmModal({
             onRequestClose={onRequestClose}
         >
             <View style={styles.backdrop}>
+                {/* 서명 안내 줄이 더해져 큰 글꼴·작은 화면에선 시트가 화면보다 길어질 수 있다. 위로 잘리면
+                    사용자가 대조해야 할 금액 행이 안 보이므로, 최대 높이 안에서 스크롤되게 한다. */}
                 <View style={styles.sheet}>
-                    {status.kind === "idle" && quote && (
-                        <ConfirmStage
-                            inputToken={inputToken}
-                            outputToken={outputToken}
-                            quote={quote}
-                            onConfirm={onConfirm}
-                            onClose={onClose}
-                        />
-                    )}
+                    <ScrollView style={styles.sheetScroll} contentContainerStyle={styles.sheetContent} bounces={false}>
+                        {status.kind === "idle" && quote && (
+                            <ConfirmStage
+                                inputToken={inputToken}
+                                outputToken={outputToken}
+                                quote={quote}
+                                onConfirm={onConfirm}
+                                onClose={onClose}
+                            />
+                        )}
 
-                    {status.kind === "pending" && (
-                        <PendingStage onCancel={onCancelPending} />
-                    )}
+                        {status.kind === "pending" && (
+                            <PendingStage onCancel={onCancelPending} />
+                        )}
 
-                    {status.kind === "success" && quote && (
-                        <SuccessStage
-                            signature={status.signature}
-                            inputToken={inputToken}
-                            outputToken={outputToken}
-                            quote={quote}
-                            onClose={onClose}
-                        />
-                    )}
+                        {status.kind === "success" && quote && (
+                            <SuccessStage
+                                signature={status.signature}
+                                inputToken={inputToken}
+                                outputToken={outputToken}
+                                quote={quote}
+                                onClose={onClose}
+                            />
+                        )}
 
-                    {status.kind === "error" && (
-                        <ErrorStage message={status.message} onRetry={onConfirm} onClose={onClose} />
-                    )}
+                        {status.kind === "error" && (
+                            <ErrorStage message={status.message} onRetry={onConfirm} onClose={onClose} />
+                        )}
+                    </ScrollView>
                 </View>
             </View>
         </Modal>
@@ -390,8 +395,10 @@ const makeStyles = (t: ThemePalette) => ({
         borderLeftWidth: 1,
         borderRightWidth: 1,
         borderColor: t.borderStrong,
-        gap: 12,
+        maxHeight: "92%" as const,
     },
+    sheetScroll: { flexGrow: 0 },
+    sheetContent: { gap: 12 },
     title: {
         fontSize: 20,
         fontWeight: "700" as const,
