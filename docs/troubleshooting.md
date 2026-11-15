@@ -30,13 +30,13 @@ Make sure you're on the latest version from the Solana dApp Store.
 
 ## My wallet says it doesn't recognize this site
 
-Since v0.5.7 the app connects to your wallet without a website address. Seed Vault Wallet then shows a notice before each signature saying it doesn't recognize the site, with a switch to trust it, and the App row looks empty.
+Since v0.5.8 the app identifies itself to your wallet as **Solana cbBTC** at **dhryoo.cloud**, with its icon. Seed Vault Wallet may still show a notice before each signature saying it doesn't recognize the site, with a switch to trust it, because Solflare hasn't reviewed the domain yet.
 
-- This is expected for Solana cbBTC: it is a phone app, not a website.
-- If you just started the action in this app, turn on the trust switch, check the amounts on the same screen, then approve. Turning the switch on doesn't sign anything by itself.
+- If you just started the action in this app and the wallet shows Solana cbBTC and dhryoo.cloud, turn on the trust switch, check the amounts on the same screen, then approve. Turning the switch on doesn't sign anything by itself.
 - Lightning payments and refunds can need several approvals, so you may see the notice more than once.
 - For a Lightning receive, the wallet opens on its own to approve the claim once the payer pays. That's expected while you're waiting for that invoice.
-- **Don't** turn it on if the wallet opened while nothing was in progress in this app (no swap, Earn action, Lightning payment or refund, or receive invoice you're waiting for), if the same notice appears in another app or website, or if the amount or token differs from what this app showed.
+- **Don't** turn it on if the wallet shows a different site, if it opened while nothing was in progress in this app (no swap, Earn action, Lightning payment or refund, or receive invoice you're waiting for), or if the amount or token differs from what this app showed.
+- v0.5.4 used the address seeker-btcfi.app, which Seed Vault Wallet blocked as a scam site with no way past it. v0.5.5 to v0.5.7 sent no address, so the App row looked empty. If you see either, update the app.
 - This app never asks for your seed phrase.
 
 ## Balances or quotes won't load

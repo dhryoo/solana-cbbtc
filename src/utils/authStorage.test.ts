@@ -102,6 +102,27 @@ describe("authStorage", () =>
             expect(mockAsyncStorage.removeItem).toHaveBeenCalledWith("wallet:authToken");
         });
 
+        // v0.5.5~0.5.7 토큰은 name-only identity 로 발급됐다. 0.5.8 에서 uri 를 되살리면서 세대를 올린다.
+        it("never restores a token saved under the name-only (0.5.5-0.5.7) key", async () =>
+        {
+            mockAsyncStorage.getItem.mockImplementation(async (key: string) =>
+                key === "wallet:authToken:v2" ? "name-only-token" : null);
+
+            const token = await loadAuthToken();
+
+            expect(token).toBeNull();
+        });
+
+        it("removes the name-only token so it is not left behind", async () =>
+        {
+            mockAsyncStorage.getItem.mockResolvedValue(null);
+            mockAsyncStorage.removeItem.mockResolvedValue(undefined);
+
+            await loadAuthToken();
+
+            expect(mockAsyncStorage.removeItem).toHaveBeenCalledWith("wallet:authToken:v2");
+        });
+
         it("still returns the stored token when removing the old key fails", async () =>
         {
             mockAsyncStorage.getItem.mockResolvedValue("token-abc");

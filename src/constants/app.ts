@@ -1,11 +1,14 @@
 // MWA가 지갑에 표시할 dApp 메타데이터.
-// uri/icon 은 일부러 뺐다: Seed Vault Wallet 1.19 가 uri 도메인 seeker-btcfi.app 을 "스캠 사이트"로
-// 강제 차단(넘어갈 방법 없음)하고, uri 가 없으면 "인식하지 못한 사이트" 경고 + 신뢰 버튼만 뜬다
-// (2026-10 실기기 비교). 판정이 풀리면 uri="https://seeker-btcfi.app", icon="icon.png" 로 복원 —
-// 도메인·assetlinks.json·icon.png 는 docs/ 에 계속 서빙 중. ICO 아이콘은 지갑이 못 읽어 "?" 로 나왔다.
+// uri 는 dhryoo.cloud: Seed Vault Wallet 1.19 가 seeker-btcfi.app 은 어떤 트랜잭션이든 "스캠 사이트"로
+// 강제 차단했고(서명만 통과, 2026-10), dhryoo.cloud 는 "인식하지 못한 사이트" 경고 + 신뢰 스위치만 뜬다
+// (2026-11 실기기 스왑 확인). uri 를 빼면 지갑이 앱 이름을 "Unknown" 으로 보여 심사(WAL-005)에 거절된다.
+// dhryoo.cloud 는 공용 서버(nginx)가 assetlinks.json·icon.png 를 서빙 — docs/ push 로는 갱신되지 않는다.
+// ICO 아이콘은 지갑이 못 읽어 "?" 로 나왔다.
 
 export const APP_IDENTITY = {
     name: "Solana cbBTC",
+    uri: "https://dhryoo.cloud",
+    icon: "icon.png",
 } as const;
 
 // 버전 알림 (UpdateCheckService) 가 폴링할 GitHub repo. no-backend 정책 하에서 GitHub Releases
@@ -14,7 +17,6 @@ export const APP_IDENTITY = {
 export const RELEASES_REPO_OWNER = "dhryoo";
 export const RELEASES_REPO_NAME = "solana-cbbtc";
 
-// "업데이트하러 가기" 버튼이 여는 URL. 현재는 GitHub Release 페이지(공개 release notes + 첨부 APK).
-// 추후 dApp Store 공식 리스팅 URL 알게 되면 이 한 줄만 바꾸면 됨.
-// 형식 예: `https://dappstore.solanamobile.com/dapps/com.seekerbtcfi.app`
-export const DAPP_STORE_LISTING_URL: string | null = null;
+// "업데이트하러 가기" 버튼이 여는 URL. dApp Store 는 웹 리스팅 URL 이 없어 앱 딥링크를 쓴다.
+// dApp Store 가 없는 기기에서는 열리지 않으므로 UpdateDetailModal 이 GitHub Release 페이지로 대체한다.
+export const DAPP_STORE_LISTING_URL: string | null = "solanadappstore://details?id=com.seekerbtcfi.app";

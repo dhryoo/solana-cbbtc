@@ -11,10 +11,10 @@
         "signCancelled": "Đã hủy. Nếu bạn chưa hoàn tất việc ký, giao dịch chưa được gửi đi.",
         "max": "MAX",
         "walletTrust": {
-            "hint": "Ví có thể báo không nhận diện được trang này và hiện một công tắc để tin tưởng nó, ô Ứng dụng có thể để trống. Đó là vì đây là ứng dụng điện thoại, không phải trang web. Chỉ bật công tắc và phê duyệt khi bạn vừa bắt đầu thao tác này trong ứng dụng và số lượng khớp với những gì ứng dụng hiển thị.",
-            "hintMulti": "Thao tác này có thể cần phê duyệt trên ví nhiều lần, và mỗi lần ví có thể báo không nhận diện được trang này. Nếu bạn bắt đầu thao tác này trong ứng dụng, hãy bật công tắc tin tưởng mỗi lần, kiểm tra số lượng rồi phê duyệt.",
-            "hintReceive": "Khi người gửi thanh toán, ví sẽ tự mở để bạn phê duyệt việc nhận (claim). Nếu bạn đang chờ hóa đơn này, hãy bật công tắc tin tưởng, kiểm tra số lượng nhận rồi phê duyệt.",
-            "caption": "Nếu ví báo không nhận diện được trang này, hãy bật công tắc tin tưởng, kiểm tra số lượng rồi phê duyệt."
+            "hint": "Ví có thể báo không nhận diện được trang này và hiện một công tắc để tin tưởng nó. Hãy kiểm tra ví hiển thị Solana cbBTC và dhryoo.cloud. Chỉ bật công tắc và phê duyệt khi bạn vừa bắt đầu thao tác này trong ứng dụng và số lượng khớp với những gì ứng dụng hiển thị.",
+            "hintMulti": "Thao tác này có thể cần phê duyệt trên ví nhiều lần, và mỗi lần ví có thể báo không nhận diện được trang này. Nếu bạn bắt đầu thao tác này trong ứng dụng và ví hiển thị dhryoo.cloud, hãy bật công tắc tin tưởng mỗi lần, kiểm tra số lượng rồi phê duyệt.",
+            "hintReceive": "Khi người gửi thanh toán, ví sẽ tự mở để bạn phê duyệt việc nhận (claim). Nếu bạn đang chờ hóa đơn này và ví hiển thị dhryoo.cloud, hãy bật công tắc tin tưởng, kiểm tra số lượng nhận rồi phê duyệt.",
+            "caption": "Nếu ví báo không nhận diện được dhryoo.cloud, hãy bật công tắc tin tưởng, kiểm tra số lượng rồi phê duyệt."
         }
     },
     "offline": {

@@ -1,11 +1,11 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
 // 키에 identity 세대를 붙인다: 토큰은 발급 당시 identity 에 묶이므로, APP_IDENTITY 를 바꾸면
-// 옛 토큰을 복원하지 말고 새 authorize 를 받아야 한다. v2 = name-only identity (v0.5.5).
-// v0.5.4 까지는 uri 가 있는 identity 라, 그 토큰으로 서명하면 Seed Vault 의 "스캠 사이트" 차단이
-// 이어질 수 있다. uri 를 되살릴 때도 세대를 올릴 것.
-const AUTH_TOKEN_KEY = "wallet:authToken:v2";
-const LEGACY_AUTH_TOKEN_KEYS = ["wallet:authToken"];
+// 옛 토큰을 복원하지 말고 새 authorize 를 받아야 한다.
+// v1 = uri seeker-btcfi.app (~v0.5.4, Seed Vault 가 "스캠 사이트"로 차단), v2 = name-only (v0.5.5~0.5.7),
+// v3 = uri dhryoo.cloud (v0.5.8). identity 를 또 바꾸면 세대를 올릴 것.
+const AUTH_TOKEN_KEY = "wallet:authToken:v3";
+const LEGACY_AUTH_TOKEN_KEYS = ["wallet:authToken", "wallet:authToken:v2"];
 
 export async function saveAuthToken(token: string): Promise<void>
 {

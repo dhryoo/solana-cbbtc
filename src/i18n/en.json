@@ -11,10 +11,10 @@
         "signCancelled": "Cancelled. If you didn't complete the signature, the transaction was not submitted.",
         "max": "MAX",
         "walletTrust": {
-            "hint": "Your wallet may say it doesn't recognize this site and show a switch to trust it, and the App row may be empty. That's because this is a phone app, not a website. Turn the switch on and approve only if you just started this in this app and the amounts match what the app showed.",
-            "hintMulti": "This may need several wallet approvals, and each may say the site isn't recognized. If you started this in this app, turn on the trust switch each time, check the amount, then approve.",
-            "hintReceive": "When the payer pays, your wallet opens on its own to approve the claim. If you're waiting for this invoice, turn on the trust switch, check the amount you receive, then approve.",
-            "caption": "If the wallet says it doesn't recognize this site, turn on the trust switch, check the amount, then approve."
+            "hint": "Your wallet may say it doesn't recognize this site and show a switch to trust it. Check that it shows Solana cbBTC and dhryoo.cloud. Turn the switch on and approve only if you just started this in this app and the amounts match what the app showed.",
+            "hintMulti": "This may need several wallet approvals, and each may say the site isn't recognized. If you started this in this app and the wallet shows dhryoo.cloud, turn on the trust switch each time, check the amount, then approve.",
+            "hintReceive": "When the payer pays, your wallet opens on its own to approve the claim. If you're waiting for this invoice and the wallet shows dhryoo.cloud, turn on the trust switch, check the amount you receive, then approve.",
+            "caption": "If the wallet says it doesn't recognize dhryoo.cloud, turn on the trust switch, check the amount, then approve."
         }
     },
     "offline": {
