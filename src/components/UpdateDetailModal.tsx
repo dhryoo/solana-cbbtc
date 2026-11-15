@@ -73,11 +73,22 @@ export function UpdateDetailModal({ visible, onClose, update }: UpdateDetailModa
         {
             return;
         }
-        // dApp Store 공식 URL 이 있으면 거기로, 아니면 GitHub Release 페이지로.
-        const target = DAPP_STORE_LISTING_URL ?? latest.htmlUrl;
-        if (target)
+        // dApp Store 리스팅(딥링크)이 있으면 거기로, 아니면 GitHub Release 페이지로.
+        // 딥링크는 dApp Store 앱이 없는 기기에서 reject 되므로 그때도 Release 페이지로 대체.
+        const fallback = latest.htmlUrl;
+        if (DAPP_STORE_LISTING_URL)
         {
-            void Linking.openURL(target);
+            Linking.openURL(DAPP_STORE_LISTING_URL).catch(() =>
+            {
+                if (fallback)
+                {
+                    void Linking.openURL(fallback);
+                }
+            });
+        }
+        else if (fallback)
+        {
+            void Linking.openURL(fallback);
         }
         onClose();
     };
