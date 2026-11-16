@@ -93,4 +93,4 @@ Email: <idfeelme@gmail.com>
 
 ---
 
-_See also: [Privacy Policy](./privacy-policy) · [Terms of Use](./terms-of-use)._
+_See also: [Privacy Policy](/privacy-policy) · [Terms of Use](/terms-of-use)._

@@ -1,5 +1,5 @@
 title: Solana cbBTC
-description: Mobile-native BTCfi dApp for the Solana Seeker — cbBTC ↔ SOL swaps via Jupiter, Seed Vault aware.
+description: Self-custody cbBTC app for the Solana Seeker — swap (Jupiter), lend and borrow (Kamino), Lightning (Atomiq, experimental).
 theme: jekyll-theme-cayman
 permalink: pretty
 # pretty permalinks turn /privacy-policy.md into /privacy-policy/
