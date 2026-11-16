@@ -236,7 +236,7 @@
         "connectPrompt": "连接钱包以使用闪电网络。",
         "modeSend": "支付",
         "modeReceive": "收款",
-        "experimentNotice": "实验性功能 — 只用小额。支付通过 Atomiq 经过审计的智能合约（HTLC）执行；你只在 Solana 一侧签名。支付失败时资金会退款。本应用不收取手续费，只有 LP（中介方）会收取手续费。",
+        "experimentNotice": "实验性功能 — 只用小额。支付通过 Atomiq 经过审计的智能合约（HTLC）执行；你只在 Solana 一侧签名。支付失败时，超时后签署退款即可取回资金。本应用不收取手续费，只有 LP（中介方）会收取手续费。",
         "refundableNotice": "你有 {{count}} 笔此前的支付正在等待退款。用下方按钮取回资金（需要钱包签名）。",
         "refundButton": "立即退款",
         "refundCheckFailed": "无法查询待退款的支付。点击重试。",
@@ -551,6 +551,9 @@
         "appLockUnavailable": "此设备未录入生物识别或设备 PIN 码。",
         "feedback": "反馈",
         "feedbackHint": "通过邮件反馈问题或提出建议",
+        "legal": "法律信息",
+        "privacyPolicy": "隐私政策",
+        "termsOfUse": "使用条款",
         "openFailed": "无法打开外部应用",
         "history": "交易记录"
     },

@@ -249,7 +249,7 @@
         "connectPrompt": "Kết nối ví để dùng Lightning.",
         "modeSend": "Gửi",
         "modeReceive": "Nhận",
-        "experimentNotice": "Tính năng thử nghiệm — chỉ dùng với số tiền nhỏ. Thanh toán chạy qua smart contract đã được kiểm toán của Atomiq (HTLC); bạn chỉ ký ở phía Solana. Nếu thanh toán thất bại, tiền của bạn sẽ được hoàn lại. Ứng dụng này không thu phí (chỉ áp dụng phí LP).",
+        "experimentNotice": "Tính năng thử nghiệm — chỉ dùng với số tiền nhỏ. Thanh toán chạy qua smart contract đã được kiểm toán của Atomiq (HTLC); bạn chỉ ký ở phía Solana. Nếu thanh toán thất bại, bạn nhận lại tiền bằng cách ký hoàn tiền sau khi hết thời hạn. Ứng dụng này không thu phí (chỉ áp dụng phí LP).",
         "refundableNotice": "Bạn có {{count}} thanh toán trước đó đang chờ hoàn tiền. Dùng nút bên dưới để thu hồi tiền của bạn (cần chữ ký ví).",
         "refundButton": "Hoàn tiền ngay",
         "refundCheckFailed": "Không thể kiểm tra các thanh toán có thể hoàn tiền. Chạm để thử lại.",
@@ -496,6 +496,9 @@
         "appLockUnavailable": "Thiết bị này chưa đăng ký sinh trắc học hoặc mã PIN.",
         "feedback": "Phản hồi",
         "feedbackHint": "Báo lỗi hoặc gửi góp ý qua email",
+        "legal": "Pháp lý",
+        "privacyPolicy": "Chính sách quyền riêng tư",
+        "termsOfUse": "Điều khoản sử dụng",
         "openFailed": "Không thể mở ứng dụng bên ngoài",
         "history": "Lịch sử giao dịch"
     },

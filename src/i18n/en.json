@@ -236,7 +236,7 @@
         "connectPrompt": "Connect your wallet to use Lightning.",
         "modeSend": "Send",
         "modeReceive": "Receive",
-        "experimentNotice": "Experimental feature — use small amounts only. Payments run through Atomiq's audited smart contracts (HTLC); you sign only on the Solana side. If a payment fails, your funds are refunded. This app charges no fee (only the LP fee applies).",
+        "experimentNotice": "Experimental feature — use small amounts only. Payments run through Atomiq's audited smart contracts (HTLC); you sign only on the Solana side. If a payment fails, you get your funds back by signing a refund once it times out. This app charges no fee (only the LP fee applies).",
         "refundableNotice": "You have {{count}} earlier payment(s) awaiting refund. Use the button below to recover your funds (wallet signature required).",
         "refundButton": "Refund now",
         "refundCheckFailed": "Couldn't check for refundable payments. Tap to retry.",
@@ -551,6 +551,9 @@
         "appLockUnavailable": "Biometric or device PIN is not enrolled on this device.",
         "feedback": "Feedback",
         "feedbackHint": "Report bugs or share suggestions via email",
+        "legal": "Legal",
+        "privacyPolicy": "Privacy Policy",
+        "termsOfUse": "Terms of Use",
         "openFailed": "Could not open external app",
         "history": "Transaction history"
     },

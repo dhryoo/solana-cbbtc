@@ -3,6 +3,7 @@ import React, { useCallback, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Linking, Platform, Pressable, ScrollView, Switch, Text, View } from "react-native";
 
+import { LegalLinks } from "@/components/LegalLinks";
 import { AboutScreen } from "@/screens/AboutScreen";
 import { HistoryScreen } from "@/screens/HistoryScreen";
 import appConfig from "../../app.json";
@@ -301,6 +302,11 @@ export function SettingsScreen(): React.JSX.Element
                         </Text>
                     </View>
                 )}
+            </View>
+
+            <View style={styles.section}>
+                <Text style={styles.sectionLabel}>{t("settings.legal")}</Text>
+                <LegalLinks onOpenFailed={() => showToast(t("settings.openFailed"), { variant: "error" })} />
             </View>
         </ScrollView>
         <AboutScreen visible={aboutOpen} onClose={() => setAboutOpen(false)} />

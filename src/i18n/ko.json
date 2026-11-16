@@ -236,7 +236,7 @@
         "connectPrompt": "라이트닝을 사용하려면 지갑을 연결하세요.",
         "modeSend": "보내기",
         "modeReceive": "받기",
-        "experimentNotice": "실험 기능입니다. 소액으로만 사용하세요. 결제는 Atomiq 의 감사받은 스마트컨트랙트(HTLC)를 통해 이뤄지며, 서명은 모두 Solana 쪽에서만 합니다. 실패 시 자금은 환불됩니다. 본 앱은 수수료를 받지 않습니다 (LP 수수료만 발생).",
+        "experimentNotice": "실험 기능입니다. 소액으로만 사용하세요. 결제는 Atomiq 의 감사받은 스마트컨트랙트(HTLC)를 통해 이뤄지며, 서명은 모두 Solana 쪽에서만 합니다. 실패하면 시간이 지난 뒤 환불에 서명해 자금을 돌려받습니다. 본 앱은 수수료를 받지 않습니다 (LP 수수료만 발생).",
         "refundableNotice": "환불 대기 중인 이전 결제가 {{count}}건 있습니다. 아래 버튼으로 자금을 회수하세요 (지갑 서명 필요).",
         "refundButton": "지금 환불받기",
         "refundCheckFailed": "환불 대기 결제를 확인하지 못했습니다. 탭하여 다시 시도해 주세요.",
@@ -551,6 +551,9 @@
         "appLockUnavailable": "이 디바이스는 지문/PIN 잠금이 등록되어 있지 않습니다.",
         "feedback": "문의 / 제보",
         "feedbackHint": "이메일로 버그 또는 제안을 알려주세요",
+        "legal": "법적 고지",
+        "privacyPolicy": "개인정보처리방침",
+        "termsOfUse": "이용약관",
         "openFailed": "외부 앱을 열 수 없습니다",
         "history": "거래 내역"
     },

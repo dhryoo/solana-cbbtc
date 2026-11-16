@@ -20,3 +20,8 @@ export const RELEASES_REPO_NAME = "solana-cbbtc";
 // "업데이트하러 가기" 버튼이 여는 URL. dApp Store 는 웹 리스팅 URL 이 없어 앱 딥링크를 쓴다.
 // dApp Store 가 없는 기기에서는 열리지 않으므로 UpdateDetailModal 이 GitHub Release 페이지로 대체한다.
 export const DAPP_STORE_LISTING_URL: string | null = "solanadappstore://details?id=com.seekerbtcfi.app";
+
+// 개인정보처리방침·이용약관(EULA). dApp Store 개발자 계약 2.1조가 앱 안에서 쉽게 찾을 수 있는 링크를
+// 요구한다(v0.5.8 LEG-002/LEG-003 거절). identity 도메인과 같은 dhryoo.cloud 에서 서빙.
+export const PRIVACY_POLICY_URL = "https://dhryoo.cloud/privacy-policy";
+export const TERMS_OF_USE_URL = "https://dhryoo.cloud/terms-of-use";
